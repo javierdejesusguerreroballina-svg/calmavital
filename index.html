@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CALMA VITAL | Neurociencia Aplicada</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neuro-dark': '#0f172a', 
+                        'neuro-gold': '#c5a059', 
+                        'neuro-slate': '#334155',
+                        'soft-gray': '#f8fafc',
+                        'zen-green': '#3f6212',
+                        'cat-bio': '#0ea5e9', 
+                        'cat-cog': '#ec4899', 
+                        'cat-sen': '#eab308', 
+                        'cat-emo': '#f97316'
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { background-color: #fdfbf7; color: #1e293b; -webkit-font-smoothing: antialiased; }
+        .fade-in-up { animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform: translateY(20px); }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        
+        .scenario-card { transition: all 0.3s ease; border: 1px solid #e2e8f0; background: white; }
+        .scenario-card:hover { transform: translateY(-4px); border-color: #c5a059; box-shadow: 0 10px 25px -5px rgba(197, 160, 89, 0.15); }
+        .scenario-card:active { transform: scale(0.95); border-color: #0f172a; }
+        
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans bg-[#fdfbf7]">
+
+    <audio id="bgMusic" src="zen-garden.mp3" loop preload="auto"></audio>
+    <audio id="bellSound" src="singing-bowl.mp3" preload="auto"></audio>
+
+    <nav class="bg-white/95 backdrop-blur border-b border-gray-200 py-4 px-4 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-brain text-neuro-gold text-3xl"></i>
+                <h1 class="font-serif text-2xl font-bold tracking-tight text-neuro-dark">CALMA VITAL</h1>
+            </div>
+            <div class="text-xs uppercase tracking-widest text-gray-500 font-bold hidden sm:block">Neurociencia Aplicada</div>
+        </div>
+    </nav>
+
+    <main class="flex-grow w-full max-w-6xl mx-auto p-4 md:p-8">
+        
+        <section id="introSection" class="mb-12 text-center space-y-8 fade-in-up pt-4">
+            <h2 class="font-serif text-3xl md:text-5xl text-neuro-dark font-bold tracking-tight leading-tight">Primeros Auxilios Neurobiológicos</h2>
+            
+            <div class="font-sans text-gray-700 text-lg leading-relaxed max-w-3xl mx-auto">
+                <div class="bg-white p-6 md:p-8 rounded-2xl border border-gray-200 shadow-sm text-left mb-8 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-neuro-gold"></div>
+                    <p class="mb-4">
+                        <span class="font-bold text-neuro-dark">El Diagnóstico:</span> Cuando el estrés te domina, sufres una <strong>intoxicación de cortisol</strong>. Esta hormona bloquea tu corteza prefrontal (zona inteligente) y te deja a merced de la amígdala (miedo/ira).
+                    </p>
+                    <p class="text-neuro-slate font-bold">
+                        <span class="text-neuro-gold">La Solución:</span> Un protocolo clínico en pocos minutos para desactivar la alarma bioquímica y devolverte el mando.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+                    <div class="bg-neuro-dark/5 p-5 rounded-xl border border-neuro-dark/10">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="w-6 h-6 rounded-full bg-neuro-dark text-white flex items-center justify-center text-xs font-bold">1</span>
+                            <span class="font-bold text-neuro-dark">Identifica</span>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-snug">Señala qué disparador ha activado tu alerta.</p>
+                    </div>
+                    <div class="bg-neuro-gold/10 p-5 rounded-xl border border-neuro-gold/20">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="w-6 h-6 rounded-full bg-neuro-gold text-white flex items-center justify-center text-xs font-bold">2</span>
+                            <span class="font-bold text-neuro-dark">Intervén</span>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-snug">Aplica una técnica para cambiar tu bioquímica.</p>
+                    </div>
+                    <div class="bg-zen-green/10 p-5 rounded-xl border border-zen-green/20">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="w-6 h-6 rounded-full bg-zen-green text-white flex items-center justify-center text-xs font-bold">3</span>
+                            <span class="font-bold text-neuro-dark">Regula</span>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-snug">Baja el cortisol y recupera tu eje.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="font-sans text-xs text-gray-400 uppercase tracking-widest pt-4 font-bold">
+                ¿Cuál es tu escenario actual?
+            </p>
+        </section>
+
+        <section id="scenarioSection" class="fade-in-up" style="animation-delay: 0.1s;">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-6" id="gridContainer">
+                </div>
+        </section>
+
+        <section id="interventionSection" class="hidden mt-0 fade-in-up fixed inset-0 z-50 bg-white/98 backdrop-blur-xl overflow-y-auto">
+            <div class="min-h-screen w-full max-w-3xl mx-auto p-4 md:p-8 pb-32 flex flex-col justify-start md:justify-center">
+                
+                <div class="mb-6 flex justify-between items-center sticky top-0 bg-white/90 backdrop-blur-md py-4 z-10 -mx-4 px-4 md:mx-0 md:px-0 border-b md:border-0 border-gray-100">
+                    <button onclick="App.goBack()" class="px-5 py-3 bg-white border-2 border-gray-200 rounded-xl shadow-sm text-neuro-dark active:bg-gray-100 transition-all font-sans text-sm font-bold uppercase tracking-widest flex items-center gap-3">
+                        <i class="fas fa-arrow-left text-lg"></i> Volver
+                    </button>
+                    <div class="text-neuro-gold opacity-50"><i class="fas fa-spa text-3xl"></i></div>
+                </div>
+
+                <div class="bg-white rounded-[2rem] shadow-2xl border border-gray-200 overflow-hidden relative">
+                    
+                    <div class="bg-neuro-dark p-8 text-center text-white relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                        
+                        <span id="cardCategory" class="inline-block px-4 py-2 bg-white/10 rounded-full text-xs font-bold tracking-widest uppercase mb-4 text-white border border-white/20">Categoría</span>
+                        <h2 id="cardTitle" class="font-serif text-2xl md:text-4xl font-bold mb-4 leading-tight relative z-10">Título Técnica</h2>
+                        
+                        <div id="timerControls" class="flex justify-center items-center gap-4 mt-6 relative z-10 hidden">
+                            <button id="playBtn" onclick="App.toggleTimer()" class="bg-neuro-gold hover:bg-white hover:text-neuro-gold text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl transition-all shadow-lg active:scale-95 border-2 border-transparent hover:border-neuro-gold">
+                                <i class="fas fa-play ml-1"></i>
+                            </button>
+                            <div class="text-left">
+                                <div class="text-[10px] text-gray-400 uppercase tracking-widest mb-1">Duración</div>
+                                <div id="timerDisplay" class="font-serif text-3xl font-bold tabular-nums">00:00</div>
+                            </div>
+                        </div>
+                        
+                        <div id="staticDuration" class="relative z-10 mt-4 text-neuro-gold font-bold uppercase tracking-widest text-sm hidden">
+                            Instantáneo
+                        </div>
+                    </div>
+
+                    <div class="p-6 md:p-10 space-y-10">
+                        
+                        <div>
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="h-1 bg-gray-100 flex-grow rounded-full"></div>
+                                <h4 class="font-sans text-sm font-bold text-neuro-gold uppercase tracking-widest">Protocolo Clínico</h4>
+                                <div class="h-1 bg-gray-100 flex-grow rounded-full"></div>
+                            </div>
+                            <div id="cardSteps" class="space-y-4"></div>
+                        </div>
+
+                        <div class="bg-soft-gray rounded-3xl p-6 border-l-4 border-neuro-dark">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fas fa-microscope text-neuro-slate text-xl"></i>
+                                <h4 class="font-sans text-xs font-bold text-neuro-slate uppercase tracking-widest">Neurociencia: ¿Por qué funciona?</h4>
+                            </div>
+                            <p id="cardTheory" class="font-serif text-gray-700 text-lg leading-relaxed italic">Explicación...</p>
+                        </div>
+
+                        <div class="flex flex-col gap-4 pt-2">
+                            <a id="videoLink" href="#" target="_blank" class="w-full bg-red-600 text-white py-4 rounded-2xl font-sans text-xs md:text-sm font-bold uppercase tracking-widest shadow-lg hover:bg-red-700 active:scale-95 transition-all flex items-center justify-center gap-3 text-center px-4 leading-snug">
+                                <i class="fab fa-youtube text-2xl flex-shrink-0"></i> Ver videos relacionados en el canal de Youtube en el canal de Marian Rojas Estape
+                            </a>
+                            <button onclick="App.reloadTechnique()" class="w-full bg-white border-2 border-neuro-gold text-neuro-gold hover:bg-neuro-gold hover:text-white py-4 rounded-2xl font-sans text-sm font-bold uppercase tracking-widest shadow-md active:scale-95 transition-all flex items-center justify-center gap-3">
+                                <i class="fas fa-sync-alt text-lg"></i> Probar otra técnica
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-16 px-6 mt-12 text-center">
+        <i class="fas fa-brain text-neuro-slate text-4xl mb-6 opacity-30"></i>
+        <p class="font-sans text-sm text-gray-500 mb-2 tracking-widest font-bold">CALMA VITAL © 2026</p>
+        <p class="font-serif text-sm text-gray-400 italic mb-8">"Comprender es aliviar."</p>
+        
+        <div class="max-w-2xl mx-auto border-t border-gray-100 pt-8">
+            <p class="text-[11px] text-gray-400 leading-relaxed mb-3">
+                Esta aplicación está basada en la obra y metodología de la Médico Psiquiatra <strong>Marian Rojas Estapé</strong>.
+                Esta herramienta es de carácter educativo y de apoyo, y no sustituye el tratamiento médico profesional.
+            </p>
+            <a href="https://marianrojas.com/" target="_blank" class="text-xs text-neuro-gold font-bold hover:text-neuro-dark transition-colors border-b border-neuro-gold/30 pb-0.5">
+                https://marianrojas.com/
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        const SCENARIOS = [
+            { id: 'discusion', label: 'Discusión / Ira', icon: 'fa-fire' },
+            { id: 'incertidumbre', label: 'Incertidumbre', icon: 'fa-cloud-question' },
+            { id: 'insomnio', label: 'Insomnio', icon: 'fa-bed' },
+            { id: 'saturacion', label: 'Saturación Digital', icon: 'fa-mobile-screen-button' },
+            { id: 'soledad', label: 'Soledad / Tristeza', icon: 'fa-user-injured' },
+            { id: 'dolor', label: 'Dolor / Malestar', icon: 'fa-heart-pulse' },
+            { id: 'toxica', label: 'Persona Tóxica', icon: 'fa-user-shield' },
+            { id: 'prisas', label: 'Prisas / Agobio', icon: 'fa-person-running' },
+            { id: 'frustracion', label: 'Frustración / Fallo', icon: 'fa-circle-xmark' },
+            { id: 'rumiacion', label: 'Rumiación Mental', icon: 'fa-brain' }
+        ];
+
+        const CATEGORIES = {
+            BIO: { label: 'Fisiología', color: 'bg-cat-bio' },
+            COG: { label: 'Cognitivo', color: 'bg-cat-cog' },
+            SEN: { label: 'Sensorial', color: 'bg-cat-sen' },
+            EMO: { label: 'Emocional', color: 'bg-cat-emo' }
+        };
+
+        const TECHNIQUES = [
+            // 1. DISCUSIÓN / IRA
+            { id: 'ira_1', category: 'BIO', title: 'Descarga Motora', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Aléjate físicamente del lugar. Ponte de pie.', steps: ['Sube y baja escaleras o haz sentadillas durante 1 minuto.', 'Bebe un vaso de agua fría lentamente.', 'Moja tus muñecas con agua fría.', 'Regula la respiración: Inhala 4, exhala 6.'], end: 'CIERRE: Tu cuerpo ha quemado la adrenalina. Ahora puedes pensar.', theory: 'La ira prepara los músculos para el ataque. Si no quemas esa energía físicamente, se queda dentro como tensión y agresividad.', videoQuery: 'marian rojas cortisol ejercicio' },
+            { id: 'ira_2', category: 'COG', title: 'La Silla Vacía', duration: '3 Minutos', start: 'ACCIÓN INMEDIATA: Siéntate solo frente a una silla vacía.', steps: ['Imagina a la persona en la silla vacía. Dile lo que te duele.', 'Cámbiate de silla física. Siéntate en la del "otro".', 'Desde ahí, intenta explicar por qué actuó así.', 'Vuelve a tu sitio y observa como un tercero.'], end: 'CIERRE: Has ganado perspectiva. La rabia ciega ha disminuido.', theory: 'Disociación cognitiva que fuerza a la corteza prefrontal a trabajar en empatía, desactivando el secuestro de la amígdala.', videoQuery: 'marian rojas empatia' },
+            { id: 'ira_3', category: 'BIO', title: 'Respiración Enfriante', duration: '2 Minutos', start: 'ACCIÓN INMEDIATA: Cierra los ojos.', steps: ['Pon la lengua en forma de tubo o abre ligeramente los labios.', 'Inhala aire frío por la boca.', 'Siente el frescor en el paladar.', 'Exhala aire caliente por la nariz.', 'Visualiza un termómetro interno bajando a azul.'], end: 'CIERRE: Siente la temperatura de tu cabeza más fresca.', theory: 'Cambiar el patrón térmico de la respiración envía una señal directa de seguridad al sistema nervioso.', videoQuery: 'marian rojas respiracion' },
+            { id: 'ira_4', category: 'EMO', title: 'Validación Interna', duration: 'Instantáneo', start: 'ACCIÓN INMEDIATA: Pon la mano en el centro del pecho.', steps: ['Dite con firmeza: "Tengo derecho a estar enfadado".', 'Identifica qué valor tuyo ha sido vulnerado.', 'Acepta la emoción sin actuarla.', 'Respira hacia la presión del pecho.'], end: 'CIERRE: Te has validado. No necesitas gritar para tener razón.', theory: 'Validar la herida original reduce la necesidad defensiva de atacar.', videoQuery: 'marian rojas heridas' },
+            { id: 'ira_5', category: 'SEN', title: 'Perspectiva Zoom Out', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Mira por una ventana o al horizonte.', steps: ['Imagina que ves la discusión desde el techo.', 'Ahora desde un avión sobre la ciudad.', 'Ahora desde la Luna. ¿Cuán grande es el problema desde allí?', 'Respira la inmensidad del espacio.'], end: 'CIERRE: Vuelve al presente sabiendo que esto es temporal.', theory: 'La distancia psicológica reduce la intensidad emocional al romper la visión de túnel del estrés.', videoQuery: 'marian rojas perspectiva' },
+
+            // 2. INCERTIDUMBRE
+            { id: 'inc_1', category: 'COG', title: 'Círculo de Control', duration: '3 Minutos', start: 'ACCIÓN INMEDIATA: Visualiza o dibuja un círculo.', steps: ['DENTRO: Pon lo que depende de ti (tu actitud, tu respuesta).', 'FUERA: Pon lo que NO depende de ti (el futuro, otros).', 'Visualiza cómo borras lo de fuera.', 'Enfócate con fuerza solo en lo de dentro.'], end: 'CIERRE: Siente el alivio de soltar la carga ajena.', theory: 'El cerebro gasta energía tratando de predecir lo incontrolable. Delimitar el control reduce la angustia.', videoQuery: 'marian rojas control' },
+            { id: 'inc_2', category: 'BIO', title: 'Anclaje de Talones', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Ponte de pie, preferiblemente descalzo.', steps: ['Levanta los dedos de los pies y clava los talones.', 'Siente la solidez del suelo bajo tus huesos.', 'Visualiza raíces bajando hacia la tierra.', 'Dite: "Aquí y ahora estoy sostenido".'], end: 'CIERRE: Lleva esa estabilidad física a tu mente.', theory: 'El contacto físico con el suelo (grounding) envía señales de seguridad básica al cerebro reptiliano.', videoQuery: 'marian rojas presente' },
+            { id: 'inc_3', category: 'SEN', title: 'Micro-Orden', duration: '2 Minutos', start: 'ACCIÓN INMEDIATA: Elige un pequeño espacio (cajón, mesa).', steps: ['Ordena ese espacio meticulosamente ahora mismo.', 'Alinea los objetos en paralelo.', 'Limpia el polvo si lo hay.', 'Observa el orden creado por ti.'], end: 'CIERRE: Tienes capacidad de ordenar tu mundo inmediato.', theory: 'Ante el caos vital, el cerebro se calma al imponer orden físico en lo micro. Genera dopamina.', videoQuery: 'marian rojas orden' },
+            { id: 'inc_4', category: 'EMO', title: 'Peor Caso (Estoico)', duration: '2 Minutos', start: 'ACCIÓN INMEDIATA: Siéntate y mira al miedo.', steps: ['Pregúntate: "¿Qué es lo peor que puede pasar?".', 'Imagínalo sucediendo.', 'Visualízate sobreviviendo a eso.', 'Dite: "Incluso si pasa, lo gestionaré".'], end: 'CIERRE: El monstruo pierde poder al encender la luz.', theory: 'La ansiedad crece en la ambigüedad. Al concretar el miedo, la mente pasa de pánico a resolución.', videoQuery: 'marian rojas miedo' },
+            { id: 'inc_5', category: 'BIO', title: 'Fosa Alterna', duration: '3 Minutos', start: 'ACCIÓN INMEDIATA: Lleva la mano derecha a la nariz.', steps: ['Tapa fosa derecha con pulgar. Inhala por izquierda.', 'Tapa izquierda, destapa derecha y exhala.', 'Inhala por derecha.', 'Tapa derecha, exhala izquierda.', 'Repite rítmicamente.'], end: 'CIERRE: Baja la mano. Respira por el centro.', theory: 'Equilibra los hemisferios cerebrales y centra la atención en el flujo, cortando el "y si...".', videoQuery: 'marian rojas ansiedad' },
+
+            // 3. INSOMNIO
+            { id: 'ins_1', category: 'COG', title: 'Vaciado Mental', duration: '5 Minutos', start: 'ACCIÓN INMEDIATA: Sal de la cama. Coge papel y lápiz.', steps: ['Escribe en lista todo lo que te preocupa.', 'No lo soluciones, solo sácalo de tu cabeza.', 'Escribe al final: "Mañana me ocupo".', 'Cierra el cuaderno.'], end: 'CIERRE: Vuelve a la cama. Tu mente tiene permiso para descansar.', theory: 'La memoria de trabajo mantiene activos los temas pendientes. Escribirlos "externaliza" la alerta.', videoQuery: 'marian rojas escribir' },
+            { id: 'ins_2', category: 'BIO', title: 'Relajación Progresiva', duration: '3 Minutos', start: 'ACCIÓN INMEDIATA: Túmbate boca arriba.', steps: ['Tensa fuerte los pies 3 segundos... ¡Suelta!', 'Tensa piernas... ¡Suelta!', 'Tensa puños y hombros... ¡Suelta!', 'Tensa la cara... ¡Suelta la mandíbula!'], end: 'CIERRE: Siente la pesadez del cuerpo.', theory: 'Para relajar un músculo tenso, a veces hay que tensarlo al máximo primero para que el cerebro registre la orden de soltar.', videoQuery: 'marian rojas relajacion' },
+            { id: 'ins_3', category: 'SEN', title: 'Visualización Térmica', duration: '3 Minutos', start: 'ACCIÓN INMEDIATA: Acomódate bajo las sábanas.', steps: ['Imagina que estás en una bañera de agua caliente.', 'Siente el calor entrando por los pies.', 'El calor sube por las piernas, pesadas y tibias.', 'Tu cuerpo se disuelve en el agua.'], end: 'CIERRE: Déjate llevar por el calor hacia el sueño.', theory: 'La vasodilatación periférica (calor en extremidades) es una señal fisiológica que induce el sueño.', videoQuery: 'marian rojas sueño' },
+            { id: 'ins_4', category: 'COG', title: 'Parada de Pensamiento', duration: 'Instantáneo', start: 'ACCIÓN INMEDIATA: Detecta el pensamiento intrusivo.', steps: ['Dite mentalmente con autoridad: "¡BASTA!".', 'Visualiza una señal de STOP roja.', 'Inmediatamente, cambia a agradecer 3 cosas del día.', 'Si vuelve: "BASTA, ahora no".'], end: 'CIERRE: Quédate con la gratitud y apaga.', theory: 'Romper el ciclo rumiante con una orden imperativa y sustituirlo cambia la química cerebral.', videoQuery: 'marian rojas obsesion' },
+            { id: 'ins_5', category: 'BIO', title: 'Respiración 4-7-8', duration: '4 Minutos', start: 'ACCIÓN INMEDIATA: Lengua detrás de dientes superiores.', steps: ['Inhala por nariz en 4 segundos.', 'Retén el aire 7 segundos (clave para sedar).', 'Exhala por boca con silbido en 8 segundos.', 'Repite concentrado solo en contar.'], end: 'CIERRE: Deja la respiración libre y duerme.', theory: 'Patrón que actúa como tranquilizante natural del sistema nervioso, forzando la respuesta parasimpática.', videoQuery: 'marian rojas 478' },
+
+            // 4. SATURACIÓN DIGITAL
+            { id: 'sat_1', category: 'SEN', title: 'Palming (Oscuridad)', duration: '2 Minutos', start: 'ACCIÓN INMEDIATA: Deja el móvil lejos. Siéntate.', steps: ['Frota las palmas de tus manos hasta calentarlas.', 'Ahueca las manos sobre los ojos cerrados.', 'Siente la oscuridad total.', 'Descansa el nervio óptico 2 minutos.'], end: 'CIERRE: Abre los ojos al mundo real, no a una pantalla.', theory: 'El descanso visual reduce la sobreestimulación de la corteza visual y baja la alerta.', videoQuery: 'marian rojas pantallas' },
+            { id: 'sat_2', category: 'BIO', title: 'Estiramiento Tech-Neck', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Ponte de pie o siéntate recto.', steps: ['Lleva la oreja derecha al hombro derecho.', 'Respira el estiramiento del cuello.', 'Cambia al lado izquierdo.', 'Entrelaza manos tras la nuca y abre el pecho.'], end: 'CIERRE: Siente tu cuello más largo y suelto.', theory: 'La tensión cervical por pantallas envía señales de estrés al cerebro. Soltarla rompe el bucle.', videoQuery: 'marian rojas cuerpo' },
+            { id: 'sat_3', category: 'COG', title: 'Modo Avión Mental', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Imagina un interruptor en tu nuca.', steps: ['Dite: "Desconecto del mundo digital".', 'Visualiza las notificaciones rebotando en una burbuja.', 'Disfruta de ser inaccesible ahora.', 'Nadie te puede encontrar.'], end: 'CIERRE: Reactiva tu conexión con el presente.', theory: 'La hiperconexión genera alerta constante (FOMO). La desconexión consciente recupera la soberanía.', videoQuery: 'marian rojas atencion' },
+            { id: 'sat_4', category: 'SEN', title: 'Visión Lejana', duration: '1 Minuto', muteMusic: true, start: 'ACCIÓN INMEDIATA: Ve a una ventana.', steps: ['Busca el punto más lejano en el horizonte.', 'Amplía tu visión para ver los laterales sin mover ojos.', 'Respira aire (o imagínalo).', 'Conecta con la profundidad real.'], end: 'CIERRE: Tu vista se ha reseteado.', theory: 'La visión de túnel (pantallas) estresa. La visión panorámica calma el sistema nervioso.', videoQuery: 'marian rojas vista' },
+            { id: 'sat_5', category: 'BIO', title: 'Sacudida (Shaking)', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Ponte de pie en un lugar libre.', steps: ['Sacude las manos como si tuvieran agua.', 'Sacude los brazos y hombros.', 'Da pequeños saltitos soltando piernas.', 'Exhala fuerte con sonido "¡Ahhh!".'], end: 'CIERRE: Siente la energía renovada.', theory: 'El movimiento rítmico ayuda a metabolizar la energía nerviosa estática del sedentarismo digital.', videoQuery: 'marian rojas movimiento' },
+
+            // 5. SOLEDAD / TRISTEZA
+            { id: 'sol_1', category: 'EMO', title: 'Abrazo de Mariposa', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Cruza los brazos sobre el pecho.', steps: ['Da golpecitos alternos en tus hombros (izq, der).', 'Hazlo lento y rítmico.', 'Dite: "Estoy aquí conmigo, soy suficiente".', 'Siente el contacto físico.'], end: 'CIERRE: Date un apretón fuerte. Te tienes a ti.', theory: 'La estimulación bilateral (base del EMDR) calma el sistema límbico y procesa emociones difíciles.', videoQuery: 'marian rojas soledad' },
+            { id: 'sol_2', category: 'COG', title: 'Llamada Vitamina', duration: '2 Minutos', start: 'ACCIÓN INMEDIATA: Piensa en una persona que te quiera.', steps: ['Visualiza su cara sonriendo.', 'Recuerda un momento feliz con ella.', 'Planifica mentalmente verla pronto.', 'Escribe un mensaje de cariño (mental o real).'], end: 'CIERRE: Siente el vínculo activo.', theory: 'Evocar vínculos seguros libera oxitocina, el antídoto natural de la tristeza y el cortisol.', videoQuery: 'marian rojas oxitocina' },
+            { id: 'sol_3', category: 'BIO', title: 'Calor en el Pecho', duration: '2 Minutos', start: 'ACCIÓN INMEDIATA: Frota tus manos hasta que quemen.', steps: ['Ponlas sobre tu corazón.', 'Cierra los ojos e imagina luz dorada entrando.', 'Siente cómo el calor derrite el nudo.', 'Respira hacia tus manos.'], end: 'CIERRE: Mantén ese calor interno contigo.', theory: 'El calor físico mimetiza el contacto social y reduce la percepción de aislamiento doloroso.', videoQuery: 'marian rojas emociones' },
+            { id: 'sol_4', category: 'SEN', title: 'Música Medicina', duration: '3 Minutos', start: 'ACCIÓN INMEDIATA: Si puedes, pon tu canción favorita.', steps: ['Si no, tararea una melodía reconfortante.', 'Siente la vibración en tu pecho.', 'Déjate mecer por el ritmo.', 'La música es compañía.'], end: 'CIERRE: Quédate con la resonancia.', theory: 'La música activa áreas de recompensa y emoción, supliendo carencias afectivas temporales.', videoQuery: 'marian rojas musica' },
+            { id: 'sol_5', category: 'COG', title: 'Red de Gratitud', duration: '2 Minutos', start: 'ACCIÓN INMEDIATA: Cierra los ojos.', steps: ['Piensa en 3 personas que te han ayudado en la vida.', 'Agradece mentalmente a cada una.', 'Siente que eres parte de una red humana.', 'No estás aislado, estás conectado por la memoria.'], end: 'CIERRE: Sonríe a esos recuerdos.', theory: 'Cambiar el foco de la "falta" a la "abundancia" (gratitud) reconecta la corteza prefrontal.', videoQuery: 'marian rojas gratitud' },
+
+            // 6. DOLOR / MALESTAR
+            { id: 'dol_1', category: 'BIO', title: 'Respiración Dirigida', duration: '3 Minutos', start: 'ACCIÓN INMEDIATA: Localiza la zona del dolor.', steps: ['Inhala imaginando luz blanca.', 'Lleva el aire a la zona dolorida.', 'Exhala imaginando humo oscuro (tensión).', 'Suaviza los bordes del dolor.', 'No luches contra él.'], end: 'CIERRE: La zona está más blanda.', theory: 'La atención sin juicio reduce la tensión muscular reactiva alrededor del dolor.', videoQuery: 'marian rojas dolor' },
+            { id: 'dol_2', category: 'COG', title: 'Aceptación Radical', duration: '2 Minutos', start: 'ACCIÓN INMEDIATA: Deja de rechazar la sensación.', steps: ['Dite: "Siento dolor y está bien en este momento".', 'Deja de tensarte contra él.', 'Obsérvalo como una nube en el cielo.', 'Tú eres el cielo, no la nube.'], end: 'CIERRE: Has reducido el sufrimiento añadido.', theory: 'La resistencia psicológica ("no quiero esto") amplifica la señal de dolor.', videoQuery: 'marian rojas aceptacion' },
+            { id: 'dol_3', category: 'SEN', title: 'Escaneo de Placer', duration: '2 Minutos', start: 'ACCIÓN INMEDIATA: Busca una zona del cuerpo SANA.', steps: ['Encuentra un lugar sin dolor (mano, oreja).', 'Enfócate totalmente ahí.', 'Siente lo neutro o agradable.', 'Expande esa sensación.', 'Descansa en esa zona.'], end: 'CIERRE: Tu cerebro ha cambiado el foco.', theory: 'El cerebro tiene dificultad para procesar dos focos sensoriales intensos a la vez.', videoQuery: 'marian rojas atencion' },
+            { id: 'dol_4', category: 'BIO', title: 'Relajación Mandíbula', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Toca tu mandíbula.', steps: ['Suelta los dientes (que no toquen).', 'Deja la lengua flotando.', 'Masajea suavemente la articulación.', 'Siente cómo se suelta el cuello.'], end: 'CIERRE: Rostro suave, cuerpo suave.', theory: 'La tensión mandibular es un reflejo de estrés que amplifica la percepción de dolor.', videoQuery: 'marian rojas bruxismo' },
+            { id: 'dol_5', category: 'EMO', title: 'Autocompasión', duration: '2 Minutos', start: 'ACCIÓN INMEDIATA: Pon las manos sobre la zona o el pecho.', steps: ['Toca con cariño, no con rechazo.', 'Dite: "Lo siento, te cuido".', 'Trátate como a un niño enfermo.', 'Envía amor a la zona, no rabia.'], end: 'CIERRE: Tu cuerpo se siente amado.', theory: 'La actitud compasiva reduce la inflamación y la respuesta de amenaza del cuerpo.', videoQuery: 'marian rojas autocompasion' },
+
+            // 7. PERSONA TÓXICA
+            { id: 'tox_1', category: 'SEN', title: 'Burbuja Protectora', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Ponte recto/a.', steps: ['Imagina una esfera de luz a tu alrededor.', 'Nada tóxico puede atravesarla.', 'Las palabras rebotan fuera.', 'Dentro hay silencio y paz.', 'Tú estás a salvo.'], end: 'CIERRE: La protección sigue activa.', theory: 'La visualización crea un límite psicológico que reduce la permeabilidad emocional.', videoQuery: 'marian rojas personas toxicas' },
+            { id: 'tox_2', category: 'COG', title: 'Observador Científico', duration: '2 Minutos', start: 'ACCIÓN INMEDIATA: Toma distancia mental.', steps: ['Mira a la persona como si fueras un científico.', '"Qué interesante su conducta".', 'No es personal, es su síntoma.', 'Analiza, no sientas.', 'Mantén la curiosidad fría.'], end: 'CIERRE: No te ha afectado.', theory: 'Pasar a modo analítico (cortical) desactiva la reacción emocional (límbica).', videoQuery: 'marian rojas vampiros' },
+            { id: 'tox_3', category: 'BIO', title: 'Cortar el Hilo', duration: '2 Minutos', start: 'ACCIÓN INMEDIATA: Cierra los ojos un momento.', steps: ['Visualiza un hilo que te une a esa persona.', 'Imagina unas tijeras doradas.', '¡Corta el hilo con decisión!', 'Recupera tu energía hacia ti.', 'Pon la mano en tu ombligo (sello).'], end: 'CIERRE: Eres libre y autónomo.', theory: 'Ritual simbólico potente para recuperar la autonomía emocional.', videoQuery: 'marian rojas relaciones' },
+            { id: 'tox_4', category: 'EMO', title: 'Compasión Distante', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Mano al pecho.', steps: ['Piensa: "Esa persona sufre y por eso ataca".', 'Deséale paz (lejos de ti).', '"Que te vaya bien, allá donde estés".', 'Suelta el rencor para liberarte tú.'], end: 'CIERRE: Siente ligereza al soltar.', theory: 'Odiar te mantiene atado. La compasión (con distancia) rompe el vínculo tóxico.', videoQuery: 'marian rojas perdon' },
+            { id: 'tox_5', category: 'BIO', title: 'Ducha de Sal (Mental)', duration: '3 Minutos', start: 'ACCIÓN INMEDIATA: Ve al baño o imagínalo.', steps: ['Lávate las manos con agua fría.', 'Visualiza que el agua limpia tu aura.', 'La negatividad se va por el desagüe.', 'Te quedas brillante y limpio.', 'Sécate con toques suaves.'], end: 'CIERRE: Estás limpio/a.', theory: 'El agua actúa como elemento de limpieza ritual y sensorial ("lavarse las manos" del problema).', videoQuery: 'marian rojas limpieza' },
+
+            // 8. PRISAS / AGOBIO
+            { id: 'pri_1', category: 'BIO', title: 'Caminar Lento', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Frena tu cuerpo.', steps: ['Camina en cámara lenta (literalmente).', 'Siente cada paso.', 'Si quieres correr, para en seco.', 'Respira hondo.', 'Adopta ritmo de tortuga.'], end: 'CIERRE: Recupera ritmo normal con presencia.', theory: 'El movimiento lento envía feedback al cerebro de que "no hay emergencia", bajando la alerta.', videoQuery: 'marian rojas prisa' },
+            { id: 'pri_2', category: 'COG', title: 'Solo Una Cosa', duration: '5 Minutos', start: 'ACCIÓN INMEDIATA: Elige UNA sola tarea pequeña.', steps: ['Haz solo eso ahora mismo.', 'Nada más existe en el universo.', 'Hazlo despacio y bien.', 'Disfruta el proceso.', 'Olvida el "luego".'], end: 'CIERRE: Foco total recuperado.', theory: 'El unitasking reduce la fatiga prefrontal causada por la multitarea y la dispersión.', videoQuery: 'marian rojas atencion' },
+            { id: 'pri_3', category: 'BIO', title: 'Respiración Cuadrada', duration: '2 Minutos', start: 'ACCIÓN INMEDIATA: Siéntate o párate.', steps: ['Inhala en 4 segundos.', 'Retén aire 4 segundos.', 'Exhala en 4 segundos.', 'Retén sin aire 4 segundos.', 'Siente la estructura.'], end: 'CIERRE: Control recuperado.', theory: 'Una estructura respiratoria rígida calma el caos mental y estabiliza el pulso.', videoQuery: 'marian rojas respiracion' },
+            { id: 'pri_4', category: 'SEN', title: 'Observar Manos', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Mira las palmas de tus manos.', steps: ['Observa las líneas de la piel.', 'Mueve los dedos muy lentamente.', 'Siente el tacto de las yemas.', 'Son tu herramienta en el presente.'], end: 'CIERRE: Conexión cuerpo-mente establecida.', theory: 'Enfocarse en una parte del cuerpo ancla la atención al presente inmediato.', videoQuery: 'marian rojas cuerpo' },
+            { id: 'pri_5', category: 'EMO', title: 'Mantra de Suficiencia', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Mano al corazón.', steps: ['Dite: "Hago lo que puedo y es suficiente".', '"No hay ninguna emergencia real".', 'Suelta la exigencia.', 'Respira paz.'], end: 'CIERRE: Calma interior.', theory: 'Reducir la autoexigencia baja los niveles de cortisol generados por la presión interna.', videoQuery: 'marian rojas perfeccionismo' },
+
+            // 9. FRUSTRACIÓN
+            { id: 'fru_1', category: 'BIO', title: 'Grito Mudo', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Tensa todo el cuerpo.', steps: ['Abre la boca para gritar al máximo.', 'NO emitas sonido (grito mudo).', 'Tensa cara y puños con fuerza.', '¡Suelta todo de golpe!', 'Relaja.'], end: 'CIERRE: Alivio físico.', theory: 'Permite la descarga muscular de la rabia contenida sin consecuencias sociales.', videoQuery: 'marian rojas frustracion' },
+            { id: 'fru_2', category: 'COG', title: 'Reencuadre Aprendizaje', duration: '2 Minutos', start: 'ACCIÓN INMEDIATA: Piensa en el fallo.', steps: ['Pregúntate: "¿Qué aprendo de esto?".', '"¿Qué haré diferente la próxima vez?".', 'El error es solo un dato.', 'No te define a ti.', 'Avanza.'], end: 'CIERRE: Crecimiento activado.', theory: 'Cambiar el foco del error al aprendizaje activa la neuroplasticidad y reduce la culpa.', videoQuery: 'marian rojas fracaso' },
+            { id: 'fru_3', category: 'COG', title: 'Perspectiva 10 Años', duration: '2 Minutos', start: 'ACCIÓN INMEDIATA: Viaja al futuro.', steps: ['Mírate a ti mismo en 10 años.', '¿Importará esto entonces?', 'Probablemente no.', 'Ríete del problema.', 'Es pequeño en el tiempo.'], end: 'CIERRE: Relatividad ganada.', theory: 'La perspectiva temporal reduce el drama del momento presente.', videoQuery: 'marian rojas relatividad' },
+            { id: 'fru_4', category: 'EMO', title: 'Carta No Enviada', duration: '5 Minutos', start: 'ACCIÓN INMEDIATA: Escribe o imagina escribir.', steps: ['Escribe tu rabia sin filtro.', 'Insulta si quieres.', 'Saca todo el veneno.', 'Rompe el papel en pedazos.', 'Tíralo a la basura.'], end: 'CIERRE: Estás limpio.', theory: 'Expresión emocional catártica sin daño a terceros.', videoQuery: 'marian rojas escribir' },
+            { id: 'fru_5', category: 'BIO', title: 'Movimiento Intenso', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Ponte de pie.', steps: ['Haz saltos rápidos 1 minuto.', 'Corre en el sitio.', 'Haz flexiones contra la pared.', 'Agota la energía de frustración.', 'Respira fuerte.'], end: 'CIERRE: Endorfinas liberadas.', theory: 'El ejercicio intenso genera bienestar químico y quema la frustración.', videoQuery: 'marian rojas deporte' },
+
+            // 10. RUMIACIÓN
+            { id: 'rum_1', category: 'SEN', title: '5-4-3-2-1', duration: '2 Minutos', muteMusic: true, start: 'ACCIÓN INMEDIATA: Abre los ojos.', steps: ['Nombra 5 cosas que ves.', 'Nombra 4 que puedes tocar.', 'Nombra 3 que oyes.', 'Nombra 2 que hueles.', 'Nombra 1 que saboreas.'], end: 'CIERRE: Estás aquí y ahora.', theory: 'La sobrecarga sensorial corta el bucle de pensamiento obsesivo.', videoQuery: 'marian rojas rumiacion' },
+            { id: 'rum_2', category: 'COG', title: 'Categorización', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Atrapa el pensamiento.', steps: ['¿Es útil este pensamiento?', '¿Tiene solución ahora?', 'Si no: Etiquétalo como "Basura".', 'Visualiza tirarlo al contenedor.', 'Pasa a otra cosa.'], end: 'CIERRE: Mente más limpia.', theory: 'Etiquetar los pensamientos reduce su adhesión y credibilidad.', videoQuery: 'marian rojas pensamientos' },
+            { id: 'rum_3', category: 'SEN', title: 'Mantra Auditivo', duration: '2 Minutos', start: 'ACCIÓN INMEDIATA: Elige una frase corta.', steps: ['"Todo está bien" o "Calma".', 'Repítela sin parar mentalmente.', 'Sincronízala con el aire.', 'Ocupa tu canal auditivo interno.', 'Desplaza el ruido.'], end: 'CIERRE: Silencio.', theory: 'La repetición consciente bloquea la entrada de pensamientos intrusivos.', videoQuery: 'marian rojas mantra' },
+            { id: 'rum_4', category: 'BIO', title: 'Agua Fría en Cara', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Ve al baño.', steps: ['Echa agua helada en tu cara.', 'Siente el shock térmico.', 'Resetea el sistema.', 'Sécate muy lento.', 'Respira.'], end: 'CIERRE: Despierte y enfoque.', theory: 'Reflejo de inmersión para detener el bucle obsesivo.', videoQuery: 'marian rojas agua fria' },
+            { id: 'rum_5', category: 'COG', title: 'Hora de Preocuparse', duration: '1 Minuto', start: 'ACCIÓN INMEDIATA: Saca la agenda.', steps: ['Dite: "Ahora no me preocupo".', '"Me preocuparé a las 18:00".', 'Agenda la cita con el problema.', 'Posponlo.', 'Vive ahora.'], end: 'CIERRE: Libertad temporal.', theory: 'Posponer la preocupación te da control y suele disminuir la ansiedad cuando llega la hora.', videoQuery: 'marian rojas preocupacion' }
+        ];
+
+        const SCENARIO_MAP = {
+            'discusion': ['ira_1', 'ira_2', 'ira_3', 'ira_4', 'ira_5'],
+            'incertidumbre': ['inc_1', 'inc_2', 'inc_3', 'inc_4', 'inc_5'],
+            'insomnio': ['ins_1', 'ins_2', 'ins_3', 'ins_4', 'ins_5'],
+            'saturacion': ['sat_1', 'sat_2', 'sat_3', 'sat_4', 'sat_5'],
+            'soledad': ['sol_1', 'sol_2', 'sol_3', 'sol_4', 'sol_5'],
+            'dolor': ['dol_1', 'dol_2', 'dol_3', 'dol_4', 'dol_5'],
+            'toxica': ['tox_1', 'tox_2', 'tox_3', 'tox_4', 'tox_5'],
+            'prisas': ['pri_1', 'pri_2', 'pri_3', 'pri_4', 'pri_5'],
+            'frustracion': ['fru_1', 'fru_2', 'fru_3', 'fru_4', 'fru_5'],
+            'rumiacion': ['rum_1', 'rum_2', 'rum_3', 'rum_4', 'rum_5']
+        };
+
+        const App = {
+            currentScenario: null,
+            history: [],
+            
+            // Timer & Audio
+            timerInterval: null,
+            totalTime: 300, 
+            timeRemaining: 300,
+            isRunning: false,
+            bgMusic: null,
+            bellSound: null,
+            currentSessionMuted: false,
+            
+            init() {
+                this.bgMusic = document.getElementById('bgMusic');
+                this.bellSound = document.getElementById('bellSound');
+                this.bgMusic.volume = 0.2; 
+                this.bellSound.volume = 0.5;
+                this.renderScenarios();
+            },
+
+            renderScenarios() {
+                const grid = document.getElementById('gridContainer');
+                grid.innerHTML = SCENARIOS.map(scene => `
+                    <div onclick="App.selectScenario('${scene.id}')" 
+                        class="scenario-card p-4 md:p-6 rounded-3xl flex flex-col items-center justify-center text-center gap-3 h-36 md:h-48 cursor-pointer relative overflow-hidden group touch-manipulation">
+                        
+                        <div class="absolute top-0 right-0 p-4 opacity-10 text-5xl md:text-6xl text-neuro-gold font-serif -mt-2 -mr-2 group-hover:scale-110 transition-transform duration-500">
+                            <i class="fa-solid ${scene.icon}"></i>
+                        </div>
+
+                        <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-soft-gray flex items-center justify-center text-neuro-dark group-hover:bg-neuro-gold group-hover:text-white transition-all shadow-sm z-10">
+                            <i class="fa-solid ${scene.icon} text-xl md:text-2xl"></i>
+                        </div>
+                        
+                        <h3 class="font-serif text-sm md:text-lg font-bold text-neuro-dark leading-tight z-10">${scene.label}</h3>
+                    </div>
+                `).join('');
+            },
+
+            selectScenario(id) {
+                this.currentScenario = id;
+                this.loadTechnique();
+                
+                document.getElementById('introSection').classList.add('hidden');
+                document.getElementById('scenarioSection').classList.add('hidden');
+                const section = document.getElementById('interventionSection');
+                section.classList.remove('hidden');
+                section.classList.add('fade-in-up');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            },
+
+            loadTechnique() {
+                const possibleTechIds = SCENARIO_MAP[this.currentScenario];
+                let availableTechs = possibleTechIds.filter(id => !this.history.includes(id));
+                
+                if (availableTechs.length === 0) {
+                    availableTechs = possibleTechIds;
+                }
+
+                const randomId = availableTechs[Math.floor(Math.random() * availableTechs.length)];
+                const tech = TECHNIQUES.find(t => t.id === randomId);
+
+                this.history.push(randomId);
+                if (this.history.length > 5) this.history.shift();
+
+                this.renderIntervention(tech);
+            },
+
+            renderIntervention(tech) {
+                this.resetTimerState();
+                
+                this.currentSessionMuted = !!tech.muteMusic;
+
+                const category = CATEGORIES[tech.category];
+                
+                const badge = document.getElementById('cardCategory');
+                badge.innerText = category.label;
+                badge.className = `inline-block px-4 py-2 rounded-full text-xs font-bold tracking-widest uppercase mb-4 text-white shadow-sm ${category.color}`;
+                
+                document.getElementById('cardTitle').innerText = tech.title;
+                
+                // --- TIMER LOGIC PARSING ---
+                const timerControls = document.getElementById('timerControls');
+                const staticDuration = document.getElementById('staticDuration');
+                const durationStr = tech.duration;
+                let minutes = 0;
+
+                // Check if duration contains "Instantáneo"
+                if (durationStr.includes("Instantáneo")) {
+                    timerControls.classList.add('hidden');
+                    staticDuration.classList.remove('hidden');
+                    staticDuration.innerText = durationStr;
+                    this.timeRemaining = 0;
+                } else {
+                    // Try parsing "X Minuto"
+                    const match = durationStr.match(/(\d+)/);
+                    if (match) {
+                        minutes = parseInt(match[0]);
+                        this.timeRemaining = minutes * 60;
+                        timerControls.classList.remove('hidden');
+                        staticDuration.classList.add('hidden');
+                        this.updateDisplay();
+                    } else {
+                        // Fallback logic
+                        timerControls.classList.add('hidden');
+                        staticDuration.classList.remove('hidden');
+                        staticDuration.innerText = durationStr;
+                        this.timeRemaining = 0;
+                    }
+                }
+                
+                const stepsContainer = document.getElementById('cardSteps');
+                let html = '';
+                
+                if(tech.start) {
+                    html += `
+                    <div class="flex items-start gap-4 p-4 bg-neuro-dark/5 rounded-xl border border-neuro-dark/10 mb-4">
+                        <div class="w-8 h-8 bg-neuro-dark text-white rounded-full flex items-center justify-center font-bold flex-shrink-0 shadow-md"><i class="fas fa-play text-xs"></i></div>
+                        <p class="text-sm font-bold text-neuro-dark leading-relaxed pt-1.5">${tech.start}</p>
+                    </div>`;
+                }
+
+                if (tech.steps && tech.steps.length > 0) {
+                    tech.steps.forEach((step, i) => {
+                        html += `
+                        <div class="flex items-start gap-4 px-2 py-2">
+                            <div class="w-8 h-8 bg-neuro-gold text-white rounded-full flex items-center justify-center font-bold flex-shrink-0 shadow-md">${i + 1}</div>
+                            <p class="text-lg text-gray-800 leading-relaxed font-medium">${step}</p>
+                        </div>`;
+                    });
+                }
+
+                if(tech.end) {
+                    html += `
+                    <div class="flex items-start gap-4 p-4 bg-zen-green/5 rounded-xl border border-zen-green/10 mt-4">
+                        <div class="w-8 h-8 bg-zen-green text-white rounded-full flex items-center justify-center font-bold flex-shrink-0 shadow-md"><i class="fas fa-check"></i></div>
+                        <p class="text-sm font-bold text-zen-green leading-relaxed pt-1.5">${tech.end}</p>
+                    </div>`;
+                }
+
+                stepsContainer.innerHTML = html;
+                document.getElementById('cardTheory').innerHTML = tech.theory;
+                
+                const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(tech.videoQuery)}`;
+                document.getElementById('videoLink').href = ytUrl;
+            },
+
+            goBack() {
+                this.resetTimerState();
+                document.getElementById('interventionSection').classList.add('hidden');
+                document.getElementById('introSection').classList.remove('hidden');
+                document.getElementById('scenarioSection').classList.remove('hidden');
+                
+                const grid = document.getElementById('scenarioSection');
+                grid.classList.remove('fade-in-up');
+                void grid.offsetWidth; 
+                grid.classList.add('fade-in-up');
+                
+                this.currentScenario = null;
+                document.body.style.overflow = 'auto';
+            },
+
+            reloadTechnique() {
+                const content = document.querySelector('#interventionSection > div > div');
+                content.style.opacity = '0.5';
+                setTimeout(() => {
+                    this.loadTechnique();
+                    content.style.opacity = '1';
+                }, 200);
+            },
+
+            toggleTimer() {
+                if (this.isRunning) this.pauseTimer();
+                else this.startTimer();
+            },
+
+            startTimer() {
+                if(this.isRunning) return;
+                this.isRunning = true;
+                
+                const btn = document.getElementById('playBtn');
+                btn.innerHTML = '<i class="fas fa-pause"></i>';
+                btn.classList.replace('bg-neuro-gold', 'bg-neuro-dark');
+                
+                // Play Bell immediately
+                this.bellSound.currentTime = 0;
+                this.bellSound.play().catch(e => console.log('Audio error', e));
+
+                // Play Music if not muted
+                if(!this.currentSessionMuted) {
+                    this.bgMusic.volume = 0.2; // Reset volume
+                    this.bgMusic.currentTime = 0;
+                    this.bgMusic.play().catch(e => console.log('Audio error', e));
+                }
+
+                this.timerInterval = setInterval(() => {
+                    if (this.timeRemaining > 0) {
+                        this.timeRemaining--;
+                        this.updateDisplay();
+                        this.checkAudioTriggers();
+                    } else {
+                        this.finishSession();
+                    }
+                }, 1000);
+            },
+
+            checkAudioTriggers() {
+                // Fade Out Logic (Last 10 seconds)
+                if (this.timeRemaining <= 10 && !this.currentSessionMuted) {
+                    const progress = this.timeRemaining / 10; // 1.0 to 0.0
+                    this.bgMusic.volume = 0.2 * progress;
+                }
+            },
+
+            pauseTimer() {
+                this.isRunning = false;
+                clearInterval(this.timerInterval);
+                const btn = document.getElementById('playBtn');
+                btn.innerHTML = '<i class="fas fa-play ml-1"></i>';
+                btn.classList.remove('bg-neuro-dark');
+                btn.classList.add('bg-neuro-gold');
+                this.bgMusic.pause();
+            },
+
+            finishSession() {
+                this.isRunning = false;
+                clearInterval(this.timerInterval);
+                this.timeRemaining = 0;
+                this.updateDisplay();
+                
+                // Stop Music (ensure silence)
+                this.bgMusic.pause();
+                this.bgMusic.volume = 0;
+
+                // Play End Bell
+                this.bellSound.currentTime = 0;
+                this.bellSound.play().catch(e => console.log('Audio error', e));
+
+                const btn = document.getElementById('playBtn');
+                btn.innerHTML = '<i class="fas fa-check"></i>';
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+                btn.disabled = true;
+            },
+
+            resetTimerState() {
+                this.isRunning = false;
+                clearInterval(this.timerInterval);
+                // Time will be set by renderIntervention logic
+                
+                this.bgMusic.pause();
+                this.bgMusic.currentTime = 0;
+                this.bgMusic.volume = 0.2;
+                
+                this.bellSound.pause();
+                this.bellSound.currentTime = 0;
+
+                const btn = document.getElementById('playBtn');
+                btn.innerHTML = '<i class="fas fa-play ml-1"></i>';
+                btn.classList.remove('bg-neuro-dark', 'opacity-50', 'cursor-not-allowed');
+                btn.classList.add('bg-neuro-gold');
+                btn.disabled = false;
+                
+                this.updateDisplay(); // Resets to 00:00 or loaded time
+            },
+
+            updateDisplay() {
+                const minutes = Math.floor(this.timeRemaining / 60);
+                const seconds = this.timeRemaining % 60;
+                document.getElementById('timerDisplay').innerText = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+        };
+
+        App.init();
+    </script>
+</body>
+</html>
